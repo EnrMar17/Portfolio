@@ -34,16 +34,16 @@ const featured: Project = {
   name: "RutaSegura ITM",
   date: "11/2026",
   context: "Hackapony ITM 2026",
-  desc: "Plataforma de movilidad urbana con mapas para el transporte público de Morelia.",
-  role: "Geolocalización",
+  desc: "Map-based urban mobility platform for public transit in Morelia.",
+  role: "Geolocation",
   href: "https://github.com/EnrMar17/Hackapony",
   commits: 9,
   people: "4",
-  award: "1.er lugar · Hackapony ITM 2026",
+  award: "1st place · Hackapony ITM 2026",
   points: [
-    "Trazado de rutas con paradas (Gris, Naranja, Roja).",
-    "Ciclo de vida de reportes ciudadanos y panel de administración.",
-    "Simulador con reproducción, pausa, control de velocidad y eventos.",
+    "Route mapping with stops (Gray, Orange, Red).",
+    "Citizen report lifecycle and admin panel.",
+    "Simulator with play, pause, speed control and events.",
   ],
   stack: ["Next.js", "MapLibre", "Zustand"],
 };
@@ -52,16 +52,16 @@ const projects: Project[] = [
   {
     name: "Gestor CFDI",
     date: "2026",
-    context: "Despacho contable",
-    desc: "Lectura y clasificación de facturas CFDI para un despacho contable.",
-    role: "Clasificación y reglas",
+    context: "Accounting firm",
+    desc: "Reading and classification of CFDI invoices for an accounting firm.",
+    role: "Classification & rules",
     href: "https://github.com/TonyMed12/gestor-cfdi",
     commits: 45,
     people: "6",
     points: [
-      "Clasificación automática de facturas CFDI.",
-      "Deducibilidad sugerida según el tipo de gasto.",
-      "Bandeja de revisión ordenada por riesgo.",
+      "Automatic CFDI invoice classification.",
+      "Suggested deductibility by expense type.",
+      "Review inbox sorted by risk.",
     ],
     stack: ["Next.js", "Supabase", "SQL"],
   },
@@ -69,48 +69,48 @@ const projects: Project[] = [
     name: "Kuni",
     date: "09/2026",
     context: "Innovation Fest 2026",
-    desc: "Monitoreo remoto de pacientes con enfermedades crónicas.",
-    role: "Desarrollo de la app",
+    desc: "Remote monitoring of patients with chronic diseases.",
+    role: "App development",
     href: "https://github.com/EnrMar17/Kuni",
     commits: 13,
     people: "5",
     points: [
-      "Dashboard clínico y flujo de acceso.",
-      "Formularios, estadísticas, censo y acciones clínicas.",
-      "Integración de las vistas de la app con Stitch.",
+      "Clinical dashboard and access flow.",
+      "Forms, statistics, census and clinical actions.",
+      "App views integrated with Stitch.",
     ],
     stack: ["Next.js", "Supabase", "Zod"],
   },
   {
     name: "Adopciones CAAM",
     date: "08/2025 – 12/2025",
-    context: "Centro de Atención Animal de Morelia",
-    desc: "Plataforma de gestión de adopciones de mascotas.",
+    context: "Morelia Animal Care Center",
+    desc: "Pet adoption management platform.",
     role: "Full stack",
     href: "https://github.com/TonyMed12/Adopciones-CAAM",
     commits: 60,
     people: "7",
     points: [
-      "Vistas de administrador y usuario: usuarios, documentos, citas y seguimiento.",
-      "Capa de datos con TanStack Query, paginación y logs.",
-      "Skeletons y diseño responsive.",
+      "Admin and user views: users, documents, appointments and follow-up.",
+      "Data layer with TanStack Query, pagination and logs.",
+      "Skeletons and responsive design.",
     ],
     stack: ["Next.js", "Supabase", "TanStack Query"],
   },
   {
     name: "ProjeXus",
     date: "01/2025 – 06/2025",
-    context: "Convocatorias para ICTI",
-    desc: "Convocatorias con evaluación por jueces y reconocimientos con QR.",
+    context: "Calls for entries for ICTI",
+    desc: "Calls for entries with judge evaluation and QR certificates.",
     role: "Frontend",
     href: "https://github.com/TonyMed12/ProjeXus",
     commits: 42,
     people: "4",
     image: "/Project.png",
     points: [
-      "Diseño de login, registro y landing.",
-      "Dashboards de administrador, participante y juez.",
-      "CRUD de instituciones, convocatorias y modal de evaluación.",
+      "Login, sign-up and landing page design.",
+      "Admin, participant and judge dashboards.",
+      "CRUD for institutions, calls and evaluation modal.",
     ],
     stack: ["Next.js", "Spring Boot", "Supabase"],
   },
@@ -119,36 +119,36 @@ const projects: Project[] = [
 const totalCommits = [featured, ...projects].reduce((sum, p) => sum + p.commits, 0);
 
 const stats = [
-  { value: `${projects.length + 1}`, label: "PROYECTOS EN EQUIPO" },
+  { value: `${projects.length + 1}`, label: "TEAM PROJECTS" },
   { value: `${totalCommits}`, label: "COMMITS" },
-  { value: "9.º", label: "SEMESTRE" },
-  { value: "91.7", label: "PROMEDIO" },
+  { value: "9th", label: "SEMESTER" },
+  { value: "91.7", label: "GPA (OUT OF 100)" },
 ];
 
 const coursework = [
   {
-    name: "Inteligencia Artificial",
-    desc: "Redes neuronales, visión por computadora y búsqueda, aplicadas en prácticas y proyectos finales, entre ellos generación de imágenes con IA.",
+    name: "Artificial Intelligence",
+    desc: "Neural networks, computer vision and search, applied in lab work and final projects, including AI image generation.",
     href: "https://github.com/EnrMar17/IA",
   },
   {
-    name: "Tópicos Web y Móvil",
-    desc: "Apps web y móviles con servicios en contenedores y automatización con CI/CD, en proyectos individuales y de equipo.",
+    name: "Web & Mobile Topics",
+    desc: "Web and mobile apps with containerized services and CI/CD automation, in individual and team projects.",
     href: "https://github.com/EnrMar17/TopicosWeb_movil",
   },
 ];
 
 const tech = [
-  { group: "Lenguajes", items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript", "Python", "Java", "SQL"] },
   { group: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "TanStack Query", "React Hook Form", "Zod"] },
-  { group: "Datos y backend", items: ["Supabase", "PostgreSQL", "Spring Boot"] },
-  { group: "Mapas y calidad", items: ["MapLibre", "Turf.js", "Vitest", "Playwright", "Storybook", "ESLint"] },
-  { group: "DevOps e IA", items: ["Docker", "CI/CD", "Redes neuronales", "Visión por computadora", "LLM y RAG"] },
-  { group: "Prácticas", items: ["Git", "GitHub", "Scrum", "Redes computacionales"] },
+  { group: "Data & backend", items: ["Supabase", "PostgreSQL", "Spring Boot"] },
+  { group: "Maps & quality", items: ["MapLibre", "Turf.js", "Vitest", "Playwright", "Storybook", "ESLint"] },
+  { group: "DevOps & AI", items: ["Docker", "CI/CD", "Neural networks", "Computer vision", "LLMs & RAG"] },
+  { group: "Practices", items: ["Git", "GitHub", "Scrum", "Computer networks"] },
 ];
 
 const links = [
-  { label: "Correo", href: "mailto:enrimar0217@gmail.com", Icon: Mail, text: "enrimar0217@gmail.com" },
+  { label: "Email", href: "mailto:enrimar0217@gmail.com", Icon: Mail, text: "enrimar0217@gmail.com" },
   { label: "GitHub", href: "https://github.com/EnrMar17", Icon: Github, text: "EnrMar17" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/enrique-martinez-100895171", Icon: Linkedin, text: "Enrique Martínez" },
 ];
@@ -161,7 +161,7 @@ function Chip({ children }: { children: React.ReactNode }) {
   return <span className="rounded-full border border-line bg-accent-soft px-3 py-1 text-xs">{children}</span>;
 }
 
-function RepoLink({ href, label = "Repositorio" }: { href: string; label?: string }) {
+function RepoLink({ href, label = "Repository" }: { href: string; label?: string }) {
   return (
     <a
       href={href}
@@ -184,7 +184,7 @@ function ProjectMeta({ p }: { p: Project }) {
         </div>
         <div>
           <p className="text-2xl font-extrabold leading-none text-accent">{p.people}</p>
-          <p className="mt-1 font-mono text-[10px] tracking-widest text-muted">PERSONAS</p>
+          <p className="mt-1 font-mono text-[10px] tracking-widest text-muted">PEOPLE</p>
         </div>
       </div>
       <RepoLink href={p.href} />
@@ -209,16 +209,16 @@ export default function Home() {
   return (
     <>
       <header role="banner" className="sticky top-0 z-50 border-b border-line bg-background/80 backdrop-blur">
-        <nav aria-label="Principal" className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-5 py-3">
+        <nav aria-label="Main" className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-5 py-3">
           <a href="#inicio" className="font-mono text-sm font-bold tracking-wide text-accent">
             EnrMar<span className="text-foreground">_</span>
           </a>
           <div className="flex items-center gap-5">
             <ul className="hidden items-center gap-5 text-sm sm:flex">
-              <li><a href="#proyectos" className="text-muted transition hover:text-accent">Proyectos</a></li>
-              <li><a href="#formacion" className="text-muted transition hover:text-accent">Formación</a></li>
-              <li><a href="#tecnologias" className="text-muted transition hover:text-accent">Tecnologías</a></li>
-              <li><a href="#contacto" className="text-muted transition hover:text-accent">Contacto</a></li>
+              <li><a href="#proyectos" className="text-muted transition hover:text-accent">Projects</a></li>
+              <li><a href="#formacion" className="text-muted transition hover:text-accent">Education</a></li>
+              <li><a href="#tecnologias" className="text-muted transition hover:text-accent">Tech stack</a></li>
+              <li><a href="#contacto" className="text-muted transition hover:text-accent">Contact</a></li>
             </ul>
             <a
               href={CV_URL}
@@ -244,27 +244,27 @@ export default function Home() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
-              Buscando residencia profesional
+              Open to internship opportunities
             </p>
             <h1 id="hero-title" className="mt-5 text-5xl font-extrabold tracking-tight md:text-7xl">
               Enrique Martínez
             </h1>
             <div className="mt-5 h-1.5 w-16 rounded-full bg-accent" />
-            <p className="mt-6 text-xl font-semibold text-accent md:text-2xl">Frontend y full stack</p>
-            <p className="mt-1 text-lg">Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia</p>
+            <p className="mt-6 text-xl font-semibold text-accent md:text-2xl">Frontend &amp; full stack</p>
+            <p className="mt-1 text-lg">Computer Systems Engineering · Instituto Tecnológico de Morelia</p>
             <p className="mt-4 max-w-xl text-muted">
-              Construyo interfaces, paneles de administración y sistemas que manejan datos con Next.js, React,
-              TypeScript y Supabase, trabajando en equipos de 4 a 7 personas con Scrum.
+              I build interfaces, admin dashboards and data-driven systems with Next.js, React, TypeScript and
+              Supabase, working in teams of 4 to 7 people with Scrum.
             </p>
             <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted">
-              <MapPin className="h-4 w-4" aria-hidden /> Morelia, Michoacán
+              <MapPin className="h-4 w-4" aria-hidden /> Morelia, Michoacán, Mexico
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#proyectos"
                 className="rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-background transition hover:opacity-90"
               >
-                Ver proyectos
+                View projects
               </a>
               <a
                 href={CV_URL}
@@ -272,17 +272,17 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-5 py-2.5 text-sm font-bold transition hover:border-accent"
               >
-                <Download className="h-4 w-4" aria-hidden /> Descargar CV
+                <Download className="h-4 w-4" aria-hidden /> Download CV
               </a>
             </div>
           </div>
 
-          <aside aria-label="Resumen" className="rounded-2xl border border-line bg-panel p-6">
+          <aside aria-label="Summary" className="rounded-2xl border border-line bg-panel p-6">
             <div className="flex items-center gap-3 rounded-xl bg-accent p-4 text-background">
               <Trophy className="h-8 w-8 shrink-0" aria-hidden />
               <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.2em] opacity-80">RECONOCIMIENTO</p>
-                <p className="font-extrabold leading-tight">1.er lugar · Hackapony ITM 2026</p>
+                <p className="font-mono text-[10px] font-bold tracking-[0.2em] opacity-80">AWARD</p>
+                <p className="font-extrabold leading-tight">1st place · Hackapony ITM 2026</p>
               </div>
             </div>
             <dl className="mt-5 grid grid-cols-2 gap-4">
@@ -297,9 +297,9 @@ export default function Home() {
         </section>
 
         <section id="proyectos" aria-labelledby="projects-title" className="py-16">
-          <Eyebrow>01 · SELECCIÓN</Eyebrow>
+          <Eyebrow>01 · HIGHLIGHTS</Eyebrow>
           <h2 id="projects-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-            Proyectos destacados
+            Featured projects
           </h2>
 
           <article className="relative mt-10 overflow-hidden rounded-2xl border-2 border-accent bg-panel p-6 md:p-8">
@@ -324,7 +324,7 @@ export default function Home() {
                 </div>
               </div>
               <div>
-                <p className="font-mono text-xs font-bold tracking-[0.2em] text-accent">MI PARTICIPACIÓN</p>
+                <p className="font-mono text-xs font-bold tracking-[0.2em] text-accent">MY CONTRIBUTION</p>
                 <Points points={featured.points} />
               </div>
             </div>
@@ -352,13 +352,13 @@ export default function Home() {
                 </header>
                 <p className="mt-3 text-sm text-muted">{p.desc}</p>
 
-                <p className="mt-5 font-mono text-xs font-bold tracking-[0.2em] text-accent">MI PARTICIPACIÓN</p>
+                <p className="mt-5 font-mono text-xs font-bold tracking-[0.2em] text-accent">MY CONTRIBUTION</p>
                 <Points points={p.points} />
 
                 {p.image && (
                   <Image
                     src={p.image}
-                    alt={`Captura de ${p.name}`}
+                    alt={`Screenshot of ${p.name}`}
                     width={900}
                     height={520}
                     className="mt-5 rounded-lg border border-line"
@@ -379,37 +379,37 @@ export default function Home() {
         </section>
 
         <section id="formacion" aria-labelledby="education-title" className="py-16">
-          <Eyebrow>02 · TRAYECTORIA</Eyebrow>
+          <Eyebrow>02 · BACKGROUND</Eyebrow>
           <h2 id="education-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-            Formación
+            Education
           </h2>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             <article className="rounded-2xl border border-line bg-panel p-6">
               <GraduationCap className="h-6 w-6 text-accent" aria-hidden />
-              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">2022 – PRESENTE</p>
-              <h3 className="mt-1 text-lg font-extrabold">Ingeniería en Sistemas Computacionales</h3>
+              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">2022 – PRESENT</p>
+              <h3 className="mt-1 text-lg font-extrabold">B.Eng. in Computer Systems Engineering</h3>
               <p className="text-sm">Instituto Tecnológico de Morelia (TecNM)</p>
               <p className="mt-3 text-sm text-muted">
-                Especialidad en Tecnologías de Desarrollo de Software · 9.º semestre · Promedio 91.7
+                Specialization in Software Development Technologies · 9th semester · GPA 91.7/100
               </p>
             </article>
 
             <article className="rounded-2xl border border-line bg-panel p-6">
               <FlaskConical className="h-6 w-6 text-accent" aria-hidden />
-              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">12/2025 · INVESTIGACIÓN</p>
-              <h3 className="mt-1 text-lg font-extrabold">Asistentes virtuales de dominio específico</h3>
-              <p className="text-sm">Protocolo · Jornadas de Investigación de Pregrado 2025.3</p>
+              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">12/2025 · RESEARCH</p>
+              <h3 className="mt-1 text-lg font-extrabold">Domain-specific virtual assistants</h3>
+              <p className="text-sm">Research proposal · Undergraduate Research Conference 2025.3</p>
               <p className="mt-3 text-sm text-muted">
-                Asistente conversacional para el TecNM Morelia con LLM, fine-tuning y RAG, con niveles de acceso y
-                evaluación con SUS y UMUX-LITE. Asesor: J. Guadalupe Ramos Díaz.
+                Conversational assistant for TecNM Morelia using LLMs, fine-tuning and RAG, with access levels and
+                evaluation through SUS and UMUX-LITE. Advisor: J. Guadalupe Ramos Díaz.
               </p>
             </article>
 
             {coursework.map((c) => (
               <article key={c.name} className="flex flex-col rounded-2xl border border-line bg-panel p-6">
                 <BookOpen className="h-6 w-6 text-accent" aria-hidden />
-                <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">PRÁCTICAS DE CURSO</p>
+                <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">COURSEWORK</p>
                 <h3 className="mt-1 text-lg font-extrabold">{c.name}</h3>
                 <p className="mt-2 text-sm text-muted">{c.desc}</p>
                 <div className="mt-auto pt-4">
@@ -423,8 +423,8 @@ export default function Home() {
             <div className="flex items-center gap-3">
               <Award className="h-6 w-6 shrink-0 text-accent" aria-hidden />
               <div>
-                <p className="font-mono text-xs font-bold tracking-[0.2em] text-muted">01/2026 · CURSOS</p>
-                <p className="font-semibold">Propedéutico de Inteligencia Artificial y Propedéutico Nube</p>
+                <p className="font-mono text-xs font-bold tracking-[0.2em] text-muted">01/2026 · COURSES</p>
+                <p className="font-semibold">Artificial Intelligence and Cloud Foundations (preparatory courses)</p>
               </div>
             </div>
             <p className="text-sm text-muted">MOOC · Tecnológico Nacional de México</p>
@@ -432,9 +432,9 @@ export default function Home() {
         </section>
 
         <section id="tecnologias" aria-labelledby="tech-title" className="py-16">
-          <Eyebrow>03 · HERRAMIENTAS</Eyebrow>
+          <Eyebrow>03 · TOOLS</Eyebrow>
           <h2 id="tech-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-            Tecnologías
+            Tech stack
           </h2>
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {tech.map((g) => (
@@ -453,9 +453,9 @@ export default function Home() {
         </section>
 
         <section id="contacto" aria-labelledby="contact-title" className="py-16">
-          <Eyebrow>04 · HABLEMOS</Eyebrow>
+          <Eyebrow>04 · GET IN TOUCH</Eyebrow>
           <h2 id="contact-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-            Contacto
+            Contact
           </h2>
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {links.map(({ label, href, Icon, text }) => (
@@ -477,8 +477,8 @@ export default function Home() {
               className="group rounded-2xl border border-accent bg-accent p-5 text-background transition hover:-translate-y-1"
             >
               <Download className="h-6 w-6" aria-hidden />
-              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] opacity-80">CURRÍCULUM</p>
-              <p className="mt-1 font-semibold">Descargar CV (PDF)</p>
+              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] opacity-80">RESUME</p>
+              <p className="mt-1 font-semibold">Download CV (PDF)</p>
             </a>
           </div>
         </section>

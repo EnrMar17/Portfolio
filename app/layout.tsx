@@ -6,14 +6,14 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Enrique Martínez | Frontend y full stack",
+  title: "Enrique Martínez | Frontend & full stack",
   description:
-    "Portafolio de Enrique Martínez, estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Morelia. Proyectos con Next.js, React, TypeScript y Supabase; 1.er lugar en Hackapony ITM 2026.",
+    "Portfolio of Enrique Martínez, Computer Systems Engineering student at Instituto Tecnológico de Morelia. Projects built with Next.js, React, TypeScript and Supabase; 1st place at Hackapony ITM 2026.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans bg-background text-foreground`}
       >
