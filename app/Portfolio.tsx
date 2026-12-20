@@ -9,7 +9,6 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  Trophy,
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -181,15 +180,6 @@ export default function Portfolio({ lang }: { lang: Lang }) {
   const ps = t.projectsSection;
   const ed = t.education;
 
-  const totalCommits = [featured, ...projects].reduce((sum, p) => sum + p.commits, 0);
-
-  const stats = [
-    { value: `${projects.length + 1}`, label: t.stats.projects },
-    { value: `${totalCommits}`, label: t.stats.commits },
-    { value: t.stats.semesterValue, label: t.stats.semester },
-    { value: "91.7", label: t.stats.gpa },
-  ];
-
   const links = [
     { label: t.contact.email, href: "mailto:enrimar0217@gmail.com", Icon: Mail, text: "enrimar0217@gmail.com" },
     { label: "GitHub", href: "https://github.com/EnrMar17", Icon: Github, text: "EnrMar17" },
@@ -287,27 +277,9 @@ export default function Portfolio({ lang }: { lang: Lang }) {
                 <Download className="h-4 w-4" aria-hidden /> {t.hero.downloadCv}
               </a>
             </div>
-
-            <dl
-              aria-label={t.hero.summaryAria}
-              className="enter mt-10 grid grid-cols-2 gap-y-5 border-t border-line pt-6 sm:grid-cols-4"
-              style={delay(0.44)}
-            >
-              {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse justify-end pr-3">
-                  <dt className="mt-1.5 font-mono text-[10px] leading-snug tracking-widest text-muted">{s.label}</dt>
-                  <dd className="text-3xl font-extrabold leading-none text-accent" data-count={s.value}>
-                    {s.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </div>
 
-          <div className="enter relative" style={delay(0.3)}>
-            <p className="absolute -top-5 left-6 z-10 inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 font-mono text-xs font-bold text-background shadow-lg shadow-accent/30">
-              <Trophy className="h-4 w-4" aria-hidden /> {t.hero.award}
-            </p>
+          <div className="enter" style={delay(0.3)}>
             <CodeWindow status={t.hero.codeStatus} />
           </div>
         </section>
