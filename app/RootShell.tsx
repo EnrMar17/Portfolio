@@ -13,7 +13,7 @@ export function metadataFor(lang: Lang): Metadata {
     description: content[lang].meta.description,
     alternates: {
       canonical: HOME[lang],
-      languages: { en: HOME.en, es: HOME.es, "x-default": HOME.en },
+      languages: { en: HOME.en, es: HOME.es, "x-default": HOME.es },
     },
   };
 }

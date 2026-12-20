@@ -145,7 +145,7 @@ export default function Portfolio({ lang }: { lang: Lang }) {
               <li><a href="#tecnologias" className="text-muted transition hover:text-accent">{t.nav.tech}</a></li>
               <li><a href="#contacto" className="text-muted transition hover:text-accent">{t.nav.contact}</a></li>
             </ul>
-            <LangSwitch lang={lang} label={t.switchTo.label} aria={t.switchTo.aria} />
+            <LangSwitch lang={lang} aria={t.langSwitch} />
             <a
               href={CV_URL}
               target="_blank"

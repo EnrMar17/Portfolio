@@ -1,45 +1,59 @@
 "use client";
 
+import { Languages } from "lucide-react";
 import { useEffect } from "react";
 import { HOME, type Lang } from "./content";
 
 const KEY = "lang";
 
-export default function LangSwitch({ lang, label, aria }: { lang: Lang; label: string; aria: string }) {
-  const target: Lang = lang === "en" ? "es" : "en";
+const OPTIONS: { lang: Lang; label: string; name: string }[] = [
+  { lang: "es", label: "ES", name: "Español" },
+  { lang: "en", label: "EN", name: "English" },
+];
 
-  // First visit to the English page from a Spanish-speaking browser: switch to /es,
-  // unless the visitor already chose a language with this button.
+export default function LangSwitch({ lang, aria }: { lang: Lang; aria: string }) {
+  // El español es el idioma por defecto (/). Si el visitante ya eligió inglés antes, se respeta.
   useEffect(() => {
-    if (lang !== "en") return;
+    if (lang !== "es") return;
     try {
-      if (localStorage.getItem(KEY)) return;
-    } catch {
-      return;
-    }
-    const preferred = navigator.languages?.[0] ?? navigator.language ?? "";
-    if (preferred.toLowerCase().startsWith("es")) {
-      window.location.replace(HOME.es + window.location.hash);
-    }
+      if (localStorage.getItem(KEY) === "en") window.location.replace(HOME.en + window.location.hash);
+    } catch {}
   }, [lang]);
 
   return (
-    <a
-      href={HOME[target]}
-      hrefLang={target}
-      lang={target}
+    <div
+      role="group"
       aria-label={aria}
-      title={aria}
-      onClick={(e) => {
-        try {
-          localStorage.setItem(KEY, target);
-        } catch {}
-        e.preventDefault();
-        window.location.assign(HOME[target] + window.location.hash);
-      }}
-      className="rounded-lg border border-line px-2.5 py-1.5 font-mono text-xs font-bold tracking-wider text-muted transition hover:border-accent hover:text-accent"
+      className="flex items-center gap-1 rounded-full border border-accent/60 bg-panel p-1 shadow-[0_0_0_3px_color-mix(in_oklab,var(--color-accent)_15%,transparent)]"
     >
-      {label}
-    </a>
+      <Languages className="ml-1.5 mr-0.5 h-4 w-4 text-accent" aria-hidden />
+      {OPTIONS.map((o) => {
+        const active = o.lang === lang;
+        return (
+          <a
+            key={o.lang}
+            href={HOME[o.lang]}
+            hrefLang={o.lang}
+            lang={o.lang}
+            title={o.name}
+            aria-label={o.name}
+            aria-current={active ? "true" : undefined}
+            onClick={(e) => {
+              try {
+                localStorage.setItem(KEY, o.lang);
+              } catch {}
+              if (active) return e.preventDefault();
+              e.preventDefault();
+              window.location.assign(HOME[o.lang] + window.location.hash);
+            }}
+            className={`rounded-full px-3 py-1 font-mono text-xs font-bold tracking-wider transition ${
+              active ? "bg-accent text-background shadow" : "text-muted hover:bg-accent-soft hover:text-accent"
+            }`}
+          >
+            {o.label}
+          </a>
+        );
+      })}
+    </div>
   );
 }

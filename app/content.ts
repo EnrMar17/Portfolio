@@ -2,7 +2,7 @@ export type Lang = "en" | "es";
 
 export const LANGS: Lang[] = ["en", "es"];
 
-export const HOME: Record<Lang, string> = { en: "/", es: "/es" };
+export const HOME: Record<Lang, string> = { es: "/", en: "/en" };
 
 export type Project = {
   name: string;
@@ -25,7 +25,7 @@ export type Cover = { logo: string; from: string; to: string; accent: string };
 type Content = {
   meta: { title: string; description: string };
   nav: { label: string; projects: string; education: string; tech: string; contact: string };
-  switchTo: { label: string; aria: string };
+  langSwitch: string;
   hero: {
     status: string;
     role: string;
@@ -91,7 +91,7 @@ export const content: Record<Lang, Content> = {
         "Portfolio of Enrique Martínez, Computer Systems Engineering student at Instituto Tecnológico de Morelia. Projects built with Next.js, React, TypeScript and Supabase; 1st place at Hackapony ITM 2026.",
     },
     nav: { label: "Main", projects: "Projects", education: "Education", tech: "Tech stack", contact: "Contact" },
-    switchTo: { label: "ES", aria: "Ver en español" },
+    langSwitch: "Language",
     hero: {
       status: "Open to internship opportunities",
       role: "Frontend & full stack",
@@ -216,7 +216,7 @@ export const content: Record<Lang, Content> = {
         "Portafolio de Enrique Martínez, estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Morelia. Proyectos con Next.js, React, TypeScript y Supabase; 1.er lugar en Hackapony ITM 2026.",
     },
     nav: { label: "Principal", projects: "Proyectos", education: "Formación", tech: "Tecnologías", contact: "Contacto" },
-    switchTo: { label: "EN", aria: "View in English" },
+    langSwitch: "Idioma",
     hero: {
       status: "Buscando residencia profesional",
       role: "Frontend y full stack",
