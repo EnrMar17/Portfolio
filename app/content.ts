@@ -37,6 +37,7 @@ type Content = {
     summaryAria: string;
     awardLabel: string;
     award: string;
+    codeStatus: string;
   };
   stats: { projects: string; commits: string; semesterValue: string; semester: string; gpa: string };
   projectsSection: { eyebrow: string; title: string; contribution: string; people: string; repo: string; logo: string };
@@ -103,6 +104,7 @@ export const content: Record<Lang, Content> = {
       summaryAria: "Summary",
       awardLabel: "AWARD",
       award: "1st place · Hackapony ITM 2026",
+      codeStatus: "open to internships",
     },
     stats: { projects: "TEAM PROJECTS", commits: "COMMITS", semesterValue: "9th", semester: "SEMESTER", gpa: "GPA (OUT OF 100)" },
     projectsSection: {
@@ -228,6 +230,7 @@ export const content: Record<Lang, Content> = {
       summaryAria: "Resumen",
       awardLabel: "RECONOCIMIENTO",
       award: "1.er lugar · Hackapony ITM 2026",
+      codeStatus: "buscando residencia",
     },
     stats: { projects: "PROYECTOS EN EQUIPO", commits: "COMMITS", semesterValue: "9.º", semester: "SEMESTRE", gpa: "PROMEDIO" },
     projectsSection: {

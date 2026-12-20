@@ -10,15 +10,80 @@ import {
   Mail,
   MapPin,
   Trophy,
+  type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
 import { content, type Lang, type Project } from "./content";
+import Effects from "./Effects";
 import LangSwitch from "./LangSwitch";
+import TechIcon from "./TechIcon";
 
 const CV_URL = "/cv-enrique-martinez.pdf";
 
+/** Retraso de animación por elemento (escalonado). */
+function delay(seconds: number) {
+  return { "--d": `${seconds}s` } as React.CSSProperties;
+}
+
+function SectionTitle({ id, eyebrow, title }: { id: string; eyebrow: string; title: string }) {
+  return (
+    <div data-reveal>
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 id={id} className="mt-2 text-3xl font-extrabold md:text-4xl">
+        {title}
+      </h2>
+    </div>
+  );
+}
+
+function IconBadge({ Icon }: { Icon: LucideIcon }) {
+  return (
+    <span className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-accent-soft">
+      <Icon className="h-5 w-5 text-accent" aria-hidden />
+    </span>
+  );
+}
+
+function CodeWindow({ status }: { status: string }) {
+  const K = "text-fuchsia-300";
+  const P = "text-violet-300";
+  const S = "text-emerald-300";
+  const D = "text-violet-200/60";
+  const q = (v: string) => <span className={S}>&quot;{v}&quot;</span>;
+  const lines: React.ReactNode[] = [
+    <><span className={K}>const</span> <span className={P}>enrique</span> <span className={D}>= {"{"}</span></>,
+    <>{"  "}<span className={P}>role</span><span className={D}>: </span>{q("frontend + full stack")}<span className={D}>,</span></>,
+    <>{"  "}<span className={P}>stack</span><span className={D}>: [</span>{q("Next.js")}<span className={D}>, </span>{q("React")}<span className={D}>, </span>{q("TS")}<span className={D}>],</span></>,
+    <>{"  "}<span className={P}>data</span><span className={D}>: [</span>{q("Supabase")}<span className={D}>, </span>{q("SQL")}<span className={D}>],</span></>,
+    <>{"  "}<span className={P}>status</span><span className={D}>: </span>{q(status)}<span className={D}>,</span></>,
+    <><span className={D}>{"};"}</span><span className="caret ml-1 inline-block h-4 w-2 translate-y-0.5 bg-violet-400" /></>,
+  ];
+  return (
+    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0f0b18] shadow-2xl shadow-violet-900/40 ring-1 ring-accent/20">
+      <div className="flex items-center gap-2 border-b border-white/10 bg-[#1c1530] px-4 py-3">
+        <span className="h-3 w-3 rounded-full bg-[#f87171]" />
+        <span className="h-3 w-3 rounded-full bg-[#fbbf24]" />
+        <span className="h-3 w-3 rounded-full bg-[#34d399]" />
+        <span className="ml-auto font-mono text-xs text-violet-200/60">enrique.ts</span>
+      </div>
+      <pre className="overflow-x-auto px-5 pb-6 pt-5 font-mono text-[13px] leading-7 text-violet-100" aria-hidden>
+        {lines.map((ln, i) => (
+          <span key={i} className="code-line block" style={delay(0.6 + i * 0.3)}>
+            {ln}
+          </span>
+        ))}
+      </pre>
+    </div>
+  );
+}
+
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="font-mono text-xs font-bold tracking-[0.25em] text-accent">{children}</p>;
+  return (
+    <p className="flex items-center gap-3 font-mono text-xs font-bold tracking-[0.25em] text-accent">
+      <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-accent" />
+      {children}
+    </p>
+  );
 }
 
 function Chip({ children }: { children: React.ReactNode }) {
@@ -132,14 +197,29 @@ export default function Portfolio({ lang }: { lang: Lang }) {
   ];
 
   return (
-    <>
-      <header role="banner" className="sticky top-0 z-50 border-b border-line bg-background/80 backdrop-blur">
+    <div className="relative isolate overflow-x-clip">
+      <Effects />
+
+      {/* Fondo con profundidad: brillos difuminados y cuadrícula de puntos */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[1100px] overflow-hidden">
+        <div className="glow left-[-10%] top-[-12%] h-[520px] w-[520px]" style={{ background: "var(--glow-1)" }} />
+        <div
+          className="glow right-[-8%] top-[18%] h-[440px] w-[440px]"
+          style={{ background: "var(--glow-2)", animationDelay: "-6s" }}
+        />
+        <div
+          className="dot-grid absolute inset-0"
+          style={{ maskImage: "radial-gradient(ellipse 70% 60% at 50% 30%, black 20%, transparent 75%)" }}
+        />
+      </div>
+
+      <header role="banner" className="sticky top-0 z-50 border-b border-line bg-background/70 backdrop-blur-md">
         <nav aria-label={t.nav.label} className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-5 py-3">
           <a href="#inicio" className="font-mono text-sm font-bold tracking-wide text-accent">
             EnrMar<span className="text-foreground">_</span>
           </a>
           <div className="flex items-center gap-5">
-            <ul className="hidden items-center gap-5 text-sm sm:flex">
+            <ul className="hidden items-center gap-5 text-sm md:flex">
               <li><a href="#proyectos" className="text-muted transition hover:text-accent">{t.nav.projects}</a></li>
               <li><a href="#formacion" className="text-muted transition hover:text-accent">{t.nav.education}</a></li>
               <li><a href="#tecnologias" className="text-muted transition hover:text-accent">{t.nav.tech}</a></li>
@@ -162,30 +242,39 @@ export default function Portfolio({ lang }: { lang: Lang }) {
         <section
           id="inicio"
           aria-labelledby="hero-title"
-          className="grid items-center gap-10 py-16 md:grid-cols-[1.35fr_1fr] md:py-24"
+          className="grid items-center gap-12 pb-6 pt-14 md:grid-cols-[1.2fr_1fr] md:pb-10 md:pt-20"
         >
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs font-semibold">
+            <p className="enter inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3 py-1 text-xs font-semibold backdrop-blur">
               <span className="relative flex h-2 w-2" aria-hidden>
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
               {t.hero.status}
             </p>
-            <h1 id="hero-title" className="mt-5 text-5xl font-extrabold tracking-tight md:text-7xl">
+            <h1
+              id="hero-title"
+              className="enter text-gradient mt-5 pb-2 text-5xl font-extrabold tracking-tight md:text-7xl"
+              style={delay(0.08)}
+            >
               Enrique Martínez
             </h1>
-            <div className="mt-5 h-1.5 w-16 rounded-full bg-accent" />
-            <p className="mt-6 text-xl font-semibold text-accent md:text-2xl">{t.hero.role}</p>
-            <p className="mt-1 text-lg">{t.hero.school}</p>
-            <p className="mt-4 max-w-xl text-muted">{t.hero.bio}</p>
-            <p className="mt-3 inline-flex items-center gap-1.5 text-sm text-muted">
+            <div className="enter mt-3 flex gap-1.5" style={delay(0.16)} aria-hidden>
+              <span className="h-1.5 w-16 rounded-full bg-accent" />
+              <span className="h-1.5 w-4 rounded-full bg-accent/40" />
+            </div>
+            <p className="enter mt-6 text-xl font-semibold text-accent md:text-2xl" style={delay(0.2)}>
+              {t.hero.role}
+            </p>
+            <p className="enter mt-1 text-lg" style={delay(0.24)}>{t.hero.school}</p>
+            <p className="enter mt-4 max-w-xl text-muted" style={delay(0.28)}>{t.hero.bio}</p>
+            <p className="enter mt-3 inline-flex items-center gap-1.5 text-sm text-muted" style={delay(0.32)}>
               <MapPin className="h-4 w-4" aria-hidden /> {t.hero.location}
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="enter mt-8 flex flex-wrap gap-3" style={delay(0.36)}>
               <a
                 href="#proyectos"
-                className="rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-background transition hover:opacity-90"
+                className="rounded-lg bg-accent px-5 py-2.5 text-sm font-bold text-background shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:shadow-accent/40"
               >
                 {t.hero.viewProjects}
               </a>
@@ -193,39 +282,43 @@ export default function Portfolio({ lang }: { lang: Lang }) {
                 href={CV_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-line bg-panel px-5 py-2.5 text-sm font-bold transition hover:border-accent"
+                className="inline-flex items-center gap-2 rounded-lg border border-line bg-panel/70 px-5 py-2.5 text-sm font-bold backdrop-blur transition hover:-translate-y-0.5 hover:border-accent"
               >
                 <Download className="h-4 w-4" aria-hidden /> {t.hero.downloadCv}
               </a>
             </div>
-          </div>
 
-          <aside aria-label={t.hero.summaryAria} className="rounded-2xl border border-line bg-panel p-6">
-            <div className="flex items-center gap-3 rounded-xl bg-accent p-4 text-background">
-              <Trophy className="h-8 w-8 shrink-0" aria-hidden />
-              <div>
-                <p className="font-mono text-[10px] font-bold tracking-[0.2em] opacity-80">{t.hero.awardLabel}</p>
-                <p className="font-extrabold leading-tight">{t.hero.award}</p>
-              </div>
-            </div>
-            <dl className="mt-5 grid grid-cols-2 gap-4">
+            <dl
+              aria-label={t.hero.summaryAria}
+              className="enter mt-10 grid grid-cols-2 gap-y-5 border-t border-line pt-6 sm:grid-cols-4"
+              style={delay(0.44)}
+            >
               {stats.map((s) => (
-                <div key={s.label} className="flex flex-col-reverse rounded-xl border border-line p-4">
-                  <dt className="mt-2 font-mono text-[10px] tracking-widest text-muted">{s.label}</dt>
-                  <dd className="text-3xl font-extrabold leading-none text-accent">{s.value}</dd>
+                <div key={s.label} className="flex flex-col-reverse justify-end pr-3">
+                  <dt className="mt-1.5 font-mono text-[10px] leading-snug tracking-widest text-muted">{s.label}</dt>
+                  <dd className="text-3xl font-extrabold leading-none text-accent" data-count={s.value}>
+                    {s.value}
+                  </dd>
                 </div>
               ))}
             </dl>
-          </aside>
+          </div>
+
+          <div className="enter relative" style={delay(0.3)}>
+            <p className="absolute -top-5 left-6 z-10 inline-flex items-center gap-2 rounded-full bg-accent px-3.5 py-1.5 font-mono text-xs font-bold text-background shadow-lg shadow-accent/30">
+              <Trophy className="h-4 w-4" aria-hidden /> {t.hero.award}
+            </p>
+            <CodeWindow status={t.hero.codeStatus} />
+          </div>
         </section>
 
-        <section id="proyectos" aria-labelledby="projects-title" className="py-16">
-          <Eyebrow>{ps.eyebrow}</Eyebrow>
-          <h2 id="projects-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-            {ps.title}
-          </h2>
+        <section id="proyectos" aria-labelledby="projects-title" className="py-20">
+          <SectionTitle id="projects-title" eyebrow={ps.eyebrow} title={ps.title} />
 
-          <article className="group relative mt-10 overflow-hidden rounded-2xl border-2 border-accent bg-panel p-6 md:p-8">
+          <article
+            data-reveal
+            className="spotlight shine-border group mt-10 overflow-hidden rounded-2xl p-6 md:p-8"
+          >
             <ProjectCover p={featured} alt={ps.logo.replace("{name}", featured.name)} tall />
             <div className="mt-6 flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -258,10 +351,12 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </article>
 
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {projects.map((p) => (
+            {projects.map((p, i) => (
               <article
                 key={p.name}
-                className="group flex flex-col rounded-2xl border border-line bg-panel p-6 transition hover:-translate-y-1 hover:border-accent"
+                data-reveal
+                style={delay((i % 2) * 0.12)}
+                className="spotlight group flex flex-col rounded-2xl border border-line bg-panel p-6 hover:-translate-y-1 hover:border-accent"
               >
                 <ProjectCover p={p} alt={ps.logo.replace("{name}", p.name)} />
                 <header className="mt-5 flex items-start justify-between gap-3">
@@ -293,33 +388,39 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="formacion" aria-labelledby="education-title" className="py-16">
-          <Eyebrow>{ed.eyebrow}</Eyebrow>
-          <h2 id="education-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-            {ed.title}
-          </h2>
+        <section id="formacion" aria-labelledby="education-title" className="band py-20">
+          <SectionTitle id="education-title" eyebrow={ed.eyebrow} title={ed.title} />
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <article className="rounded-2xl border border-line bg-panel p-6">
-              <GraduationCap className="h-6 w-6 text-accent" aria-hidden />
-              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">{ed.degreeDate}</p>
+            <article data-reveal className="spotlight rounded-2xl border border-line bg-panel p-6 hover:border-accent">
+              <IconBadge Icon={GraduationCap} />
+              <p className="mt-4 font-mono text-xs font-bold tracking-[0.2em] text-muted">{ed.degreeDate}</p>
               <h3 className="mt-1 text-lg font-extrabold">{ed.degree}</h3>
               <p className="text-sm">Instituto Tecnológico de Morelia (TecNM)</p>
               <p className="mt-3 text-sm text-muted">{ed.degreeDetail}</p>
             </article>
 
-            <article className="rounded-2xl border border-line bg-panel p-6">
-              <FlaskConical className="h-6 w-6 text-accent" aria-hidden />
-              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">{ed.researchDate}</p>
+            <article
+              data-reveal
+              style={delay(0.12)}
+              className="spotlight rounded-2xl border border-line bg-panel p-6 hover:border-accent"
+            >
+              <IconBadge Icon={FlaskConical} />
+              <p className="mt-4 font-mono text-xs font-bold tracking-[0.2em] text-muted">{ed.researchDate}</p>
               <h3 className="mt-1 text-lg font-extrabold">{ed.research}</h3>
               <p className="text-sm">{ed.researchVenue}</p>
               <p className="mt-3 text-sm text-muted">{ed.researchDetail}</p>
             </article>
 
-            {t.coursework.map((c) => (
-              <article key={c.name} className="flex flex-col rounded-2xl border border-line bg-panel p-6">
-                <BookOpen className="h-6 w-6 text-accent" aria-hidden />
-                <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">{ed.courseworkLabel}</p>
+            {t.coursework.map((c, i) => (
+              <article
+                key={c.name}
+                data-reveal
+                style={delay((i % 2) * 0.12)}
+                className="spotlight flex flex-col rounded-2xl border border-line bg-panel p-6 hover:border-accent"
+              >
+                <IconBadge Icon={BookOpen} />
+                <p className="mt-4 font-mono text-xs font-bold tracking-[0.2em] text-muted">{ed.courseworkLabel}</p>
                 <h3 className="mt-1 text-lg font-extrabold">{c.name}</h3>
                 <p className="mt-2 text-sm text-muted">{c.desc}</p>
                 <div className="mt-auto pt-4">
@@ -329,9 +430,12 @@ export default function Portfolio({ lang }: { lang: Lang }) {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-panel p-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3">
-              <Award className="h-6 w-6 shrink-0 text-accent" aria-hidden />
+          <div
+            data-reveal
+            className="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-panel p-6 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div className="flex items-center gap-4">
+              <IconBadge Icon={Award} />
               <div>
                 <p className="font-mono text-xs font-bold tracking-[0.2em] text-muted">{ed.coursesDate}</p>
                 <p className="font-semibold">{ed.courses}</p>
@@ -341,18 +445,24 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="tecnologias" aria-labelledby="tech-title" className="py-16">
-          <Eyebrow>{t.techSection.eyebrow}</Eyebrow>
-          <h2 id="tech-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-            {t.techSection.title}
-          </h2>
+        <section id="tecnologias" aria-labelledby="tech-title" className="py-20">
+          <SectionTitle id="tech-title" eyebrow={t.techSection.eyebrow} title={t.techSection.title} />
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {t.tech.map((g) => (
-              <div key={g.group} className="rounded-2xl border border-line bg-panel p-6">
+            {t.tech.map((g, i) => (
+              <div
+                key={g.group}
+                data-reveal
+                style={delay((i % 3) * 0.1)}
+                className="spotlight rounded-2xl border border-line bg-panel p-6 hover:border-accent"
+              >
                 <p className="font-mono text-xs font-bold tracking-[0.2em] text-accent">{g.group.toUpperCase()}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {g.items.map((item) => (
-                    <span key={item} className="rounded-full border border-line bg-accent-soft px-3 py-1 text-sm">
+                    <span
+                      key={item}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-line bg-accent-soft px-3 py-1 text-sm transition hover:-translate-y-0.5 hover:border-accent"
+                    >
+                      <TechIcon name={item} />
                       {item}
                     </span>
                   ))}
@@ -362,21 +472,20 @@ export default function Portfolio({ lang }: { lang: Lang }) {
           </div>
         </section>
 
-        <section id="contacto" aria-labelledby="contact-title" className="py-16">
-          <Eyebrow>{t.contact.eyebrow}</Eyebrow>
-          <h2 id="contact-title" className="mt-2 text-3xl font-extrabold md:text-4xl">
-            {t.contact.title}
-          </h2>
+        <section id="contacto" aria-labelledby="contact-title" className="band py-20">
+          <SectionTitle id="contact-title" eyebrow={t.contact.eyebrow} title={t.contact.title} />
           <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {links.map(({ label, href, Icon, text }) => (
+            {links.map(({ label, href, Icon, text }, i) => (
               <a
                 key={label}
                 href={href}
+                data-reveal
+                style={delay(i * 0.08)}
                 {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                className="group rounded-2xl border border-line bg-panel p-5 transition hover:-translate-y-1 hover:border-accent"
+                className="spotlight group rounded-2xl border border-line bg-panel p-5 hover:-translate-y-1 hover:border-accent"
               >
-                <Icon className="h-6 w-6 text-accent" aria-hidden />
-                <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] text-muted">{label.toUpperCase()}</p>
+                <IconBadge Icon={Icon} />
+                <p className="mt-4 font-mono text-xs font-bold tracking-[0.2em] text-muted">{label.toUpperCase()}</p>
                 <p className="mt-1 break-all font-semibold group-hover:text-accent">{text}</p>
               </a>
             ))}
@@ -384,10 +493,14 @@ export default function Portfolio({ lang }: { lang: Lang }) {
               href={CV_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl border border-accent bg-accent p-5 text-background transition hover:-translate-y-1"
+              data-reveal
+              style={delay(0.24)}
+              className="group rounded-2xl border border-accent bg-accent p-5 text-background shadow-lg shadow-accent/25 hover:-translate-y-1"
             >
-              <Download className="h-6 w-6" aria-hidden />
-              <p className="mt-3 font-mono text-xs font-bold tracking-[0.2em] opacity-80">{t.contact.resume}</p>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-background/15">
+                <Download className="h-5 w-5" aria-hidden />
+              </span>
+              <p className="mt-4 font-mono text-xs font-bold tracking-[0.2em] opacity-80">{t.contact.resume}</p>
               <p className="mt-1 font-semibold">{t.contact.downloadCv}</p>
             </a>
           </div>
@@ -397,6 +510,6 @@ export default function Portfolio({ lang }: { lang: Lang }) {
       <footer role="contentinfo" className="border-t border-line py-6">
         <p className="mx-auto max-w-5xl px-5 text-sm text-muted">© {new Date().getFullYear()} Enrique Martínez</p>
       </footer>
-    </>
+    </div>
   );
 }
