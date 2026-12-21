@@ -92,7 +92,7 @@ export const content: Record<Lang, Content> = {
     hero: {
       status: "Open to internship opportunities",
       role: "Full stack developer",
-      school: "Computer Systems Engineering · Instituto Tecnológico de Morelia",
+      school: "Computer Systems Engineering student · Instituto Tecnológico de Morelia",
       bio: "I build interfaces, admin dashboards and data-driven systems with Next.js, React, TypeScript and Supabase, working in teams of 4 to 7 people with Scrum.",
       location: "Morelia, Michoacán, Mexico",
       viewProjects: "View projects",
@@ -214,7 +214,7 @@ export const content: Record<Lang, Content> = {
     hero: {
       status: "Buscando residencia profesional",
       role: "Desarrollador full stack",
-      school: "Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia",
+      school: "Estudiante de Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia",
       bio: "Construyo interfaces, paneles de administración y sistemas que manejan datos con Next.js, React, TypeScript y Supabase, trabajando en equipos de 4 a 7 personas con Scrum.",
       location: "Morelia, Michoacán",
       viewProjects: "Ver proyectos",
