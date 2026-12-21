@@ -51,7 +51,7 @@ function CodeWindow({ status }: { status: string }) {
   const q = (v: string) => <span className={S}>&quot;{v}&quot;</span>;
   const lines: React.ReactNode[] = [
     <><span className={K}>const</span> <span className={P}>enrique</span> <span className={D}>= {"{"}</span></>,
-    <>{"  "}<span className={P}>role</span><span className={D}>: </span>{q("frontend + full stack")}<span className={D}>,</span></>,
+    <>{"  "}<span className={P}>role</span><span className={D}>: </span>{q("full stack")}<span className={D}>,</span></>,
     <>{"  "}<span className={P}>stack</span><span className={D}>: [</span>{q("Next.js")}<span className={D}>, </span>{q("React")}<span className={D}>, </span>{q("TS")}<span className={D}>],</span></>,
     <>{"  "}<span className={P}>data</span><span className={D}>: [</span>{q("Supabase")}<span className={D}>, </span>{q("SQL")}<span className={D}>],</span></>,
     <>{"  "}<span className={P}>status</span><span className={D}>: </span>{q(status)}<span className={D}>,</span></>,

@@ -83,7 +83,7 @@ const WEB_REPO = "https://github.com/EnrMar17/TopicosWeb_movil";
 export const content: Record<Lang, Content> = {
   en: {
     meta: {
-      title: "Enrique Martínez | Frontend & full stack",
+      title: "Enrique Martínez | Full stack developer",
       description:
         "Portfolio of Enrique Martínez, Computer Systems Engineering student at Instituto Tecnológico de Morelia. Projects built with Next.js, React, TypeScript and Supabase; 1st place at Hackapony ITM 2026.",
     },
@@ -91,7 +91,7 @@ export const content: Record<Lang, Content> = {
     langSwitch: "Language",
     hero: {
       status: "Open to internship opportunities",
-      role: "Frontend & full stack",
+      role: "Full stack developer",
       school: "Computer Systems Engineering · Instituto Tecnológico de Morelia",
       bio: "I build interfaces, admin dashboards and data-driven systems with Next.js, React, TypeScript and Supabase, working in teams of 4 to 7 people with Scrum.",
       location: "Morelia, Michoacán, Mexico",
@@ -205,7 +205,7 @@ export const content: Record<Lang, Content> = {
 
   es: {
     meta: {
-      title: "Enrique Martínez | Frontend y full stack",
+      title: "Enrique Martínez | Desarrollador full stack",
       description:
         "Portafolio de Enrique Martínez, estudiante de Ingeniería en Sistemas Computacionales en el Instituto Tecnológico de Morelia. Proyectos con Next.js, React, TypeScript y Supabase; 1.er lugar en Hackapony ITM 2026.",
     },
@@ -213,7 +213,7 @@ export const content: Record<Lang, Content> = {
     langSwitch: "Idioma",
     hero: {
       status: "Buscando residencia profesional",
-      role: "Frontend y full stack",
+      role: "Desarrollador full stack",
       school: "Ingeniería en Sistemas Computacionales · Instituto Tecnológico de Morelia",
       bio: "Construyo interfaces, paneles de administración y sistemas que manejan datos con Next.js, React, TypeScript y Supabase, trabajando en equipos de 4 a 7 personas con Scrum.",
       location: "Morelia, Michoacán",
